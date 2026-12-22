@@ -5,13 +5,9 @@ import {
   e18eConfig,
   eslintConfig,
   importConfig,
-  jestDomConfig,
-  jsxA11yConfig,
   nodeConfig,
-  reactConfig,
   styleConfig,
   testConfig,
-  testingLibraryConfig,
   unicornConfig,
   yungandoConfig,
 } from './configs/index.js';
@@ -19,8 +15,7 @@ import {
 const config = ({
   stylistic: enableStylistic = true,
   formatters: enableFormatters = true,
-  test: enableTest = false,
-  react: enableReact = false,
+  test: enableTest = true,
   ...antfuOptions
 } = {}) => {
   const extraJsoncFiles = [
@@ -29,35 +24,25 @@ const config = ({
   ];
 
   const configs = [
-    ...antfuConfig(),
-    ...commentsConfig(),
-    ...e18eConfig(),
-    ...eslintConfig(),
-    ...importConfig(),
-    ...nodeConfig(),
-    ...styleConfig(),
-    ...unicornConfig(),
-    ...yungandoConfig(),
+    antfuConfig,
+    commentsConfig,
+    e18eConfig,
+    eslintConfig,
+    importConfig,
+    nodeConfig,
+    styleConfig,
+    unicornConfig,
+    yungandoConfig,
   ];
 
-  if (enableReact) {
-    configs.push(...reactConfig(), ...jsxA11yConfig());
-  }
-
   if (enableTest) {
-    configs.push(...testConfig());
-  }
-
-  if (enableReact && enableTest) {
-    configs.push(...testingLibraryConfig());
-    configs.push(...jestDomConfig());
+    configs.push(testConfig);
   }
 
   return antfu({
     stylistic: enableStylistic,
     formatters: enableFormatters,
     test: enableTest,
-    react: enableReact,
     ...antfuOptions,
   })
     .override('antfu/jsonc/rules', (jsoncConfig) => ({
